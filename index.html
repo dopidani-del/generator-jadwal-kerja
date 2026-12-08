@@ -120,6 +120,41 @@ td.cell.leave{background:#e51b1b;color:#fff}
   }
 }
 
+/* PERBAIKAN WARNA CETAK HP DAN LAPTOP */
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body {
+    background: #ffffff !important;
+  }
+
+  th {
+    background-color: #dce7f7 !important;
+    -webkit-print-color-adjust: exact !important;
+  }
+
+  th.name,
+  td.name {
+    background-color: #e8e8e8 !important;
+  }
+
+  th.mark {
+    background-color: #ffc46f !important;
+  }
+
+  td.cell {
+    background-color: #ffffff !important;
+  }
+
+  td.cell.leave {
+    background-color: #e51b1b !important;
+    color: #ffffff !important;
+  }
+}
+
 </style>
 </head>
 <body>
