@@ -9,40 +9,158 @@
 <link rel="icon" href="./icons/icon-192.png">
 <title>Generator Jadwal Kerja</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f2f4f8;color:#172033;font-family:Arial,sans-serif}header{background:#17365d;color:white;text-align:center;padding:18px}header h1{margin:0;font-size:24px}header p{font-size:13px;margin:6px 0 0}main{max-width:1000px;margin:16px auto;padding:0 12px}.panel,#schedule{background:white;border:1px solid #d6dce5;border-radius:12px;padding:14px;margin-bottom:14px}.row{display:flex;flex-wrap:wrap;gap:9px;align-items:end}.field{display:flex;flex:1;min-width:120px;flex-direction:column;gap:5px}label{font-size:12px;font-weight:bold}input,select{padding:10px;border:1px solid #b9c3d1;border-radius:7px;min-width:0}button,.filelabel{border:0;border-radius:7px;padding:10px 13px;background:#1f5fae;color:white;font-weight:bold;cursor:pointer}.secondary{background:#e7edf6;color:#17365d}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.hint{font-size:12px;color:#596579;line-height:1.5}.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.chip{background:#eef2f7;padding:6px 10px;border-radius:20px;font-size:13px}.chip button{padding:2px 6px;margin-left:5px;background:#d6e0ee;color:#123}.title{text-align:center;margin:5px 0 14px}.title h2{font-size:27px;margin:0}.title div{font-weight:bold;margin-top:5px}table{border-collapse:collapse;width:100%;table-layout:fixed;min-width:590px}th,td{border:1px solid #222;text-align:center;height:39px;padding:4px 1px;font-weight:bold;font-size:14px}th{background:#dce7f7}th.name,td.name{width:75px;background:#e8e8e8}th.mark{background:#ffc46f}td.cell{cursor:pointer;background:#fff}td.cell.leave{background:#e51b1b;color:#fff}.block{margin:12px 0 18px;overflow-x:auto}.legend{font-size:12px;margin-top:9px}.sq{display:inline-block;width:11px;height:11px;vertical-align:-1px;margin:0 3px 0 10px;border:1px solid #777}.red{background:#e51b1b}.orange{background:#ffc46f}.note{text-align:center;font-size:10px;color:#687386}.install-banner{display:none;background:#eaf3ff;border:1px solid #b9d3f2;border-radius:10px;padding:12px;margin:12px auto;max-width:1000px;color:#17365d;font-size:13px}.install-banner button{margin-left:8px}@media(max-width:560px){header h1{font-size:20px}.title h2{font-size:22px}}@media print{@page{size:A4 portrait;margin:8mm}body{background:white}header,.panel,.no-print,.install-banner{display:none!important}main{margin:0;padding:0}#schedule{border:0;padding:0}.block{break-inside:avoid;overflow:visible;margin:8px 0 12px}table{min-width:0}th,td{font-size:10pt;height:31px}.title h2{font-size:23pt}}
+*{box-sizing:border-box}
+body{margin:0;background:#f2f4f8;color:#172033;font-family:Arial,sans-serif}
+header{background:#17365d;color:white;text-align:center;padding:18px}
+header h1{margin:0;font-size:24px}
+header p{font-size:13px;margin:6px 0 0}
+main{max-width:1200px;margin:16px auto;padding:0 12px}
+.panel,#schedule{background:white;border:1px solid #d6dce5;border-radius:12px;padding:14px;margin-bottom:14px}
+.row{display:flex;flex-wrap:wrap;gap:9px;align-items:end}
+.field{display:flex;flex:1;min-width:120px;flex-direction:column;gap:5px}
+label{font-size:12px;font-weight:bold}
+input,select{padding:10px;border:1px solid #b9c3d1;border-radius:7px;min-width:0}
+button,.filelabel{border:0;border-radius:7px;padding:10px 13px;background:#1f5fae;color:white;font-weight:bold;cursor:pointer}
+.secondary{background:#e7edf6;color:#17365d}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.hint{font-size:12px;color:#596579;line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.chip{background:#eef2f7;padding:6px 10px;border-radius:20px;font-size:13px}
+.chip button{padding:2px 6px;margin-left:5px;background:#d6e0ee;color:#123}
+.title{text-align:center;margin:5px 0 14px}
+.title h2{font-size:27px;margin:0}
+.title div{font-weight:bold;margin-top:5px}
+#tables{width:100%;overflow-x:auto}
+table{border-collapse:collapse;width:100%;table-layout:fixed;min-width:720px}
+th,td{border:1px solid #222;text-align:center;height:39px;padding:4px 1px;font-weight:bold;font-size:14px;overflow:hidden}
+th{background:#dce7f7}
+th.name,td.name{width:78px;background:#e8e8e8}
+th.mark{background:#ffc46f}
+td.cell{cursor:pointer;background:#fff}
+td.cell.leave{background:#e51b1b;color:#fff}
+.block{margin:12px 0 18px;overflow-x:auto}
+.legend{font-size:12px;margin-top:9px}
+.sq{display:inline-block;width:11px;height:11px;vertical-align:-1px;margin:0 3px 0 10px;border:1px solid #777}
+.red{background:#e51b1b}.orange{background:#ffc46f}
+.note{text-align:center;font-size:10px;color:#687386}
+.install-banner{display:none;background:#eaf3ff;border:1px solid #b9d3f2;border-radius:10px;padding:12px;margin:12px auto;max-width:1000px;color:#17365d;font-size:13px}
+.install-banner button{margin-left:8px}
+@media(max-width:560px){header h1{font-size:20px}.title h2{font-size:22px}}
+@media print{
+ @page{size:A4 landscape;margin:7mm}
+ body{background:white}
+ header,.panel,.no-print,.install-banner{display:none!important}
+ main{max-width:none;margin:0;padding:0}
+ #schedule{border:0;padding:0;margin:0}
+ #tables{overflow:visible}
+ .block{break-inside:avoid;overflow:visible;margin:0}
+ table{width:100%;min-width:0;table-layout:fixed}
+ th,td{font-size:8pt;height:9mm;padding:2px 0;line-height:1.1}
+ th.name,td.name{width:22mm}
+ .title{margin:0 0 5mm}
+ .title h2{font-size:19pt}
+ .title div{font-size:11pt}
+ .note{display:none}
+}
 </style>
 </head>
 <body>
 <header><h1>GENERATOR JADWAL KERJA</h1><p>Buat jadwal bulanan tanpa membuat tabel dari awal</p></header>
 <div id="installBanner" class="install-banner no-print">Aplikasi dapat dipasang di perangkat ini. <button id="installBtn">Pasang aplikasi</button></div>
 <main>
-<section class="panel no-print"><div class="row"><div class="field"><label for="month">Bulan</label><select id="month"></select></div><div class="field"><label for="year">Tahun</label><input id="year" type="number" min="2000" max="2100" value="2026"></div><div class="field"><label for="heading">Judul</label><input id="heading" value="JADWAL KERJA"></div><button id="show">Tampilkan</button></div><div class="actions"><button class="secondary" id="copy">Salin bulan sebelumnya</button><button id="print">Cetak / Simpan PDF</button></div><p class="hint">Klik sel tanggal untuk mengganti kode secara berurutan: S → P → Ps → L → kosong. Perubahan tersimpan otomatis di browser pada perangkat ini.</p></section>
-<section class="panel no-print"><b>Daftar petugas</b><div class="row" style="margin-top:9px"><div class="field"><label for="newName">Tambah nama</label><input id="newName" placeholder="Nama petugas"></div><button id="add">Tambah</button></div><div class="chips" id="staff"></div><div class="legend"><span class="sq red"></span>L = Libur <span class="sq orange"></span>Minggu/tanggal khusus</div></section>
-<section class="panel no-print"><b>Tanggal khusus warna oranye</b><div class="row" style="margin-top:8px"><div class="field"><label for="marks">Nomor tanggal, pisahkan koma</label><input id="marks" placeholder="Contoh: 6,13,20,25,27"></div><button class="secondary" id="apply">Terapkan</button></div><div class="actions"><button class="secondary" id="backup">Unduh cadangan</button><label class="filelabel secondary">Impor cadangan <input id="restore" type="file" accept=".json" hidden></label></div><p class="hint">Hari Minggu otomatis berwarna oranye. Cadangan JSON berguna untuk menyimpan salinan atau memindahkan data.</p></section>
-<section id="schedule"><div class="title"><h2 id="outHeading">JADWAL KERJA</h2><div id="outMonth"></div></div><div id="tables"></div><div class="note">Klik kode jadwal pada mode edit untuk mengubah shift</div></section></main>
+<section class="panel no-print">
+ <div class="row">
+  <div class="field"><label for="month">Bulan</label><select id="month"></select></div>
+  <div class="field"><label for="year">Tahun</label><input id="year" type="number" min="2000" max="2100" value="2026"></div>
+  <div class="field"><label for="heading">Judul</label><input id="heading" value="JADWAL KERJA"></div>
+  <button id="show">Tampilkan</button>
+ </div>
+ <div class="actions"><button class="secondary" id="copy">Salin bulan sebelumnya</button><button id="print">Cetak / Simpan PDF</button></div>
+ <p class="hint">Klik sel tanggal untuk mengganti kode secara berurutan: S → P → Ps → L → kosong.<br>Perubahan tersimpan otomatis di browser pada perangkat ini.</p>
+</section>
+<section class="panel no-print">
+ <b>Daftar petugas</b>
+ <div class="row" style="margin-top:9px"><div class="field"><label for="newName">Tambah nama</label><input id="newName" placeholder="Nama petugas"></div><button id="add">Tambah</button></div>
+ <div class="chips" id="staff"></div>
+ <div class="legend"><span class="sq red"></span>L = Libur <span class="sq orange"></span>Minggu/tanggal khusus</div>
+</section>
+<section class="panel no-print">
+ <b>Tanggal khusus warna oranye</b>
+ <div class="row" style="margin-top:8px"><div class="field"><label for="marks">Nomor tanggal, pisahkan koma</label><input id="marks" placeholder="Contoh: 6,13,20,25,27"></div><button class="secondary" id="apply">Terapkan</button></div>
+ <div class="actions"><button class="secondary" id="backup">Unduh cadangan</button><label class="filelabel secondary">Impor cadangan <input id="restore" type="file" accept=".json" hidden></label></div>
+ <p class="hint">Hari Minggu otomatis berwarna oranye.<br>Cadangan JSON berguna untuk menyimpan salinan atau memindahkan data.</p>
+</section>
+<section id="schedule">
+ <div class="title"><h2 id="outHeading">JADWAL KERJA</h2><div id="outMonth"></div></div>
+ <div id="tables"></div>
+ <div class="note">Klik kode jadwal pada mode edit untuk mengubah shift</div>
+</section>
+</main>
 <script>
-const months=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'],codes=['','S','P','Ps','L'];
-const $=x=>document.getElementById(x);months.forEach((x,i)=>$('month').add(new Option(x,i)));
+const months=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const codes=['','S','P','Ps','L'];
+const $=x=>document.getElementById(x);
+months.forEach((x,i)=>$('month').add(new Option(x,i)));
 const now=new Date();$('month').value=now.getMonth();$('year').value=now.getFullYear();
 let staff=['Lia','Nana','Rosi','Pian'],data={},marks={};
 try{staff=JSON.parse(localStorage.getItem('rosterStaff'))||staff;data=JSON.parse(localStorage.getItem('rosterData'))||{};marks=JSON.parse(localStorage.getItem('rosterMarks'))||{}}catch(e){}
-const key=()=>`${$('year').value}-${String(+$('month').value+1).padStart(2,'0')}`,dim=()=>new Date(+$('year').value,+$('month').value+1,0).getDate();
+const key=()=>`${$('year').value}-${String(+$('month').value+1).padStart(2,'0')}`;
+const dim=()=>new Date(+$('year').value,+$('month').value+1,0).getDate();
 function save(){localStorage.setItem('rosterStaff',JSON.stringify(staff));localStorage.setItem('rosterData',JSON.stringify(data));localStorage.setItem('rosterMarks',JSON.stringify(marks))}
-function render(){let k=key(),d=dim(),y=+$('year').value,m=+$('month').value;data[k]??={};staff.forEach(n=>data[k][n]=Array.from({length:d},(_,i)=>data[k][n]?.[i]||''));$('outHeading').textContent=$('heading').value||'JADWAL KERJA';$('outMonth').textContent=months[m].toUpperCase()+' '+y;$('marks').value=(marks[k]||[]).join(',');let root=$('tables');root.innerHTML='';
-for(let a=1;a<=d;a+=10){let b=Math.min(a+9,d),t=document.createElement('table'),h=document.createElement('tr'),th=document.createElement('th');th.textContent='Nama';th.className='name';h.append(th);for(let day=a;day<=b;day++){let c=document.createElement('th');c.textContent=day;if(new Date(y,m,day).getDay()===0||(marks[k]||[]).includes(day))c.classList.add('mark');h.append(c)}let hd=document.createElement('thead');hd.append(h);t.append(hd);let body=document.createElement('tbody');
-staff.forEach(n=>{let tr=document.createElement('tr'),nm=document.createElement('td');nm.textContent=n;nm.className='name';tr.append(nm);for(let day=a;day<=b;day++){let td=document.createElement('td'),v=data[k][n][day-1]||'';td.textContent=v;td.className='cell'+(v==='L'?' leave':'');td.onclick=()=>{let i=codes.indexOf(data[k][n][day-1]||'');data[k][n][day-1]=codes[(i+1)%codes.length];save();render()};tr.append(td)}body.append(tr)});t.append(body);let wrap=document.createElement('div');wrap.className='block';wrap.append(t);root.append(wrap)}
-$('staff').innerHTML='';staff.forEach((n,i)=>{let s=document.createElement('span');s.className='chip';s.textContent=n;let b=document.createElement('button');b.textContent='×';b.onclick=()=>{if(confirm('Hapus '+n+'?')){staff.splice(i,1);save();render()}};s.append(b);$('staff').append(s)});save()}
-$('show').onclick=render;$('month').onchange=render;$('year').onchange=render;$('heading').oninput=()=>$('outHeading').textContent=$('heading').value||'JADWAL KERJA';
-$('add').onclick=()=>{let n=$('newName').value.trim();if(!n)return;if(staff.some(x=>x.toLowerCase()===n.toLowerCase()))return alert('Nama sudah ada');staff.push(n);$('newName').value='';save();render()};
+function render(){
+ const k=key(),d=dim(),y=+$('year').value,m=+$('month').value;
+ data[k]??={};
+ staff.forEach(n=>data[k][n]=Array.from({length:d},(_,i)=>data[k][n]?.[i]||''));
+ $('outHeading').textContent=$('heading').value||'JADWAL KERJA';
+ $('outMonth').textContent=months[m].toUpperCase()+' '+y;
+ $('marks').value=(marks[k]||[]).join(',');
+ const root=$('tables');root.innerHTML='';
+ const t=document.createElement('table');
+ const h=document.createElement('tr');
+ const first=document.createElement('th');first.textContent='Nama';first.className='name';h.append(first);
+ for(let day=1;day<=d;day++){
+  const c=document.createElement('th');c.textContent=day;
+  if(new Date(y,m,day).getDay()===0||(marks[k]||[]).includes(day))c.classList.add('mark');
+  h.append(c);
+ }
+ const hd=document.createElement('thead');hd.append(h);t.append(hd);
+ const body=document.createElement('tbody');
+ staff.forEach(n=>{
+  const tr=document.createElement('tr');
+  const nm=document.createElement('td');nm.textContent=n;nm.className='name';tr.append(nm);
+  for(let day=1;day<=d;day++){
+   const td=document.createElement('td'),v=data[k][n][day-1]||'';
+   td.textContent=v;td.className='cell'+(v==='L'?' leave':'');
+   td.onclick=()=>{const i=codes.indexOf(data[k][n][day-1]||'');data[k][n][day-1]=codes[(i+1)%codes.length];save();render()};
+   tr.append(td);
+  }
+  body.append(tr);
+ });
+ t.append(body);
+ const wrap=document.createElement('div');wrap.className='block';wrap.append(t);root.append(wrap);
+ $('staff').innerHTML='';
+ staff.forEach((n,i)=>{
+  const s=document.createElement('span');s.className='chip';s.textContent=n;
+  const b=document.createElement('button');b.textContent='×';
+  b.onclick=()=>{if(confirm('Hapus '+n+'?')){staff.splice(i,1);save();render()}};
+  s.append(b);$('staff').append(s);
+ });
+ save();
+}
+$('show').onclick=render;$('month').onchange=render;$('year').onchange=render;
+$('heading').oninput=()=>$('outHeading').textContent=$('heading').value||'JADWAL KERJA';
+$('add').onclick=()=>{const n=$('newName').value.trim();if(!n)return;if(staff.some(x=>x.toLowerCase()===n.toLowerCase()))return alert('Nama sudah ada');staff.push(n);$('newName').value='';save();render()};
 $('apply').onclick=()=>{marks[key()]=[...new Set($('marks').value.split(',').map(x=>parseInt(x.trim())).filter(x=>x>=1&&x<=dim()))];save();render()};
 $('print').onclick=()=>print();
-$('copy').onclick=()=>{let y=+$('year').value,m=+$('month').value,p=new Date(y,m-1,1),pk=`${p.getFullYear()}-${String(p.getMonth()+1).padStart(2,'0')}`;if(!data[pk])return alert('Jadwal bulan sebelumnya belum tersimpan');let d=dim();data[key()]={};staff.forEach(n=>data[key()][n]=Array.from({length:d},(_,i)=>data[pk][n]?.[i]||''));save();render();alert('Jadwal disalin. Periksa dan sesuaikan setiap tanggal.')};
-$('backup').onclick=()=>{let blob=new Blob([JSON.stringify({staff,data,marks},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='cadangan-jadwal-kerja.json';a.click();URL.revokeObjectURL(a.href)};
-$('restore').onchange=async e=>{try{let o=JSON.parse(await e.target.files[0].text());if(!o.staff||!o.data)throw 0;staff=o.staff;data=o.data;marks=o.marks||{};save();render();alert('Cadangan berhasil diimpor')}catch(x){alert('File cadangan tidak valid')}e.target.value=''};
+$('copy').onclick=()=>{const y=+$('year').value,m=+$('month').value,p=new Date(y,m-1,1),pk=`${p.getFullYear()}-${String(p.getMonth()+1).padStart(2,'0')}`;if(!data[pk])return alert('Jadwal bulan sebelumnya belum tersimpan');const d=dim();data[key()]={};staff.forEach(n=>data[key()][n]=Array.from({length:d},(_,i)=>data[pk][n]?.[i]||''));save();render();alert('Jadwal disalin. Periksa dan sesuaikan setiap tanggal.')};
+$('backup').onclick=()=>{const blob=new Blob([JSON.stringify({staff,data,marks},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='cadangan-jadwal-kerja.json';a.click();URL.revokeObjectURL(a.href)};
+$('restore').onchange=async e=>{try{const o=JSON.parse(await e.target.files[0].text());if(!o.staff||!o.data)throw 0;staff=o.staff;data=o.data;marks=o.marks||{};save();render();alert('Cadangan berhasil diimpor')}catch(x){alert('File cadangan tidak valid')}e.target.value=''};
 render();
 let deferredPrompt;const banner=$('installBanner'),installBtn=$('installBtn');
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;banner.style.display='block'});
 installBtn.addEventListener('click',async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;banner.style.display='none'});
 window.addEventListener('appinstalled',()=>{banner.style.display='none'});
-if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(err=>console.log('Service worker:',err)))}
-</script></body></html>
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(err=>console.log('Service worker:',err)))}
+</script>
+</body>
+</html>
