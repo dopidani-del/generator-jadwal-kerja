@@ -1,0 +1,26 @@
+GENERATOR JADWAL KERJA — PWA
+
+Isi folder:
+- index.html
+- manifest.webmanifest
+- service-worker.js
+- icons/icon-192.png
+- icons/icon-512.png
+
+CARA MEMASANG DI GITHUB PAGES
+1. Buat repository GitHub baru, misalnya: generator-jadwal-kerja
+2. Upload semua isi folder ini ke ROOT repository (bukan folder pembungkus generator_jadwal_pwa).
+3. Buka Settings > Pages.
+4. Pada Build and deployment, pilih Deploy from a branch.
+5. Pilih branch main dan folder /(root), lalu Save.
+6. Tunggu GitHub Pages menerbitkan alamat HTTPS.
+7. Buka alamat tersebut di Chrome Android atau Chrome/Chromium Ubuntu.
+8. Android: menu ⋮ > Install app / Tambahkan ke layar utama.
+   Ubuntu: ikon install di address bar atau menu browser > Install page as app.
+
+PENTING
+- PWA perlu diakses lewat HTTPS; GitHub Pages menyediakan HTTPS.
+- Service worker membuat aplikasi bisa dibuka offline setelah kunjungan online pertama dan cache berhasil terpasang.
+- Data jadwal tersimpan di penyimpanan browser perangkat masing-masing. Data tidak otomatis tersinkron antara HP dan laptop.
+- Gunakan tombol Unduh cadangan untuk menyimpan JSON. Impor cadangan di perangkat lain untuk memindahkan data.
+- Jangan masukkan data pasien atau data rahasia ke aplikasi ini.
