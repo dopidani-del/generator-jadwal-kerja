@@ -255,6 +255,23 @@ td.cell.leave{background:#e51b1b;color:#fff}
 <script>
 const months=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
 const codes=['','S','P','Ps','L'];
+
+const defaultPatterns={
+ Lia:['S','S','P','P'],
+ Nana:['S','P','P','P'],
+ Rosi:['S','S','Ps','P'],
+ Pian:['S','Ps','P','P']
+};
+
+let patternStarts={};
+try {
+ patternStarts=JSON.parse(
+  localStorage.getItem('rosterPatternStarts')
+ )||{};
+} catch(e) {
+ patternStarts={};
+}
+  
 const $=x=>document.getElementById(x);
 months.forEach((x,i)=>$('month').add(new Option(x,i)));
 const now=new Date();$('month').value=now.getMonth();$('year').value=now.getFullYear();
