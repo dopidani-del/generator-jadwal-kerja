@@ -304,6 +304,7 @@ function renderPatternDates(){
 
   input.onchange=()=>{
    patternStarts[n]=input.value;
+   renderPatternDates();
    save();
   };
 
