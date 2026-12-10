@@ -202,6 +202,23 @@ td.cell.leave{background:#e51b1b;color:#fff}
  <div class="row" style="margin-top:9px"><div class="field"><label for="newName">Tambah nama</label><input id="newName" placeholder="Nama petugas"></div><button id="add">Tambah</button></div>
  <div class="chips" id="staff"></div>
  <div class="legend"><span class="sq red"></span>L = Libur <span class="sq orange"></span>Minggu/tanggal khusus</div>
+  
+<section class="panel no-print">
+ <b>Pola Otomatis (Siklus 4 Hari)</b>
+ <p class="hint">
+ Atur tanggal mulai siklus masing-masing petugas.
+ Pola akan berulang setiap 4 hari dan berlanjut antarbulan.
+ </p>
+ <div id="patternDates" class="pattern-grid"></div>
+ <div class="actions">
+  <button id="applyPattern">Terapkan Pola Otomatis</button>
+ </div>
+ <p class="hint">
+ Lia: S-S-P-P | Nana: S-P-P-P<br>
+ Rosi: S-S-Ps-P | Pian: S-Ps-P-P
+ </p>
+</section>
+
 </section>
 <section class="panel no-print">
  <b>Tanggal khusus warna oranye</b>
