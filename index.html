@@ -357,6 +357,49 @@ $('show').onclick=render;$('month').onchange=render;$('year').onchange=render;
 $('heading').oninput=()=>$('outHeading').textContent=$('heading').value||'JADWAL KERJA';
 $('add').onclick=()=>{const n=$('newName').value.trim();if(!n)return;if(staff.some(x=>x.toLowerCase()===n.toLowerCase()))return alert('Nama sudah ada');staff.push(n);$('newName').value='';save();render()};
 $('apply').onclick=()=>{marks[key()]=[...new Set($('marks').value.split(',').map(x=>parseInt(x.trim())).filter(x=>x>=1&&x<=dim()))];save();render()};
+
+$('applyPattern').onclick=()=>{
+ const y=+$('year').value;
+ const m=+$('month').value;
+ const d=dim();
+ const k=key();
+
+ const missing=staff.filter(n=>!patternStarts[n]);
+
+ if(missing.length){
+  alert('Isi tanggal mulai siklus: '+missing.join(', '));
+  return;
+ }
+
+ if(!confirm(
+  'Terapkan pola otomatis? Jadwal bulan ini akan diganti.'
+ )) return;
+
+ data[k]??={};
+
+ staff.forEach(n=>{
+  const start=new Date(patternStarts[n]+'T00:00:00');
+  const pattern=defaultPatterns[n]||['S','P','P','P'];
+
+  data[k][n]=Array.from({length:d},(_,i)=>{
+   const current=new Date(y,m,i+1);
+   current.setHours(0,0,0,0);
+
+   const diff=Math.floor(
+    (current-start)/86400000
+   );
+
+   if(diff<0) return '';
+
+   return pattern[diff%4];
+  });
+ });
+
+ save();
+ render();
+ alert('Pola otomatis berhasil diterapkan.');
+};
+  
 $('print').onclick=()=>print();
 $('copy').onclick=()=>{const y=+$('year').value,m=+$('month').value,p=new Date(y,m-1,1),pk=`${p.getFullYear()}-${String(p.getMonth()+1).padStart(2,'0')}`;if(!data[pk])return alert('Jadwal bulan sebelumnya belum tersimpan');const d=dim();data[key()]={};staff.forEach(n=>data[key()][n]=Array.from({length:d},(_,i)=>data[pk][n]?.[i]||''));save();render();alert('Jadwal disalin. Periksa dan sesuaikan setiap tanggal.')};
 $('backup').onclick=()=>{const blob=new Blob([JSON.stringify({staff,data,marks},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='cadangan-jadwal-kerja.json';a.click();URL.revokeObjectURL(a.href)};
