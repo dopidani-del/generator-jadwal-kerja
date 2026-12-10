@@ -222,7 +222,7 @@ td.cell.leave{background:#e51b1b;color:#fff}
  <div class="row" style="margin-top:9px"><div class="field"><label for="newName">Tambah nama</label><input id="newName" placeholder="Nama petugas"></div><button id="add">Tambah</button></div>
  <div class="chips" id="staff"></div>
  <div class="legend"><span class="sq red"></span>L = Libur <span class="sq orange"></span>Minggu/tanggal khusus</div>
-  
+  </section>
 <section class="panel no-print">
  <b>Pola Otomatis (Siklus 4 Hari)</b>
  <p class="hint">
@@ -239,7 +239,6 @@ td.cell.leave{background:#e51b1b;color:#fff}
  </p>
 </section>
 
-</section>
 <section class="panel no-print">
  <b>Tanggal khusus warna oranye</b>
  <div class="row" style="margin-top:8px"><div class="field"><label for="marks">Nomor tanggal, pisahkan koma</label><input id="marks" placeholder="Contoh: 6,13,20,25,27"></div><button class="secondary" id="apply">Terapkan</button></div>
@@ -351,9 +350,10 @@ function render(){
   b.onclick=()=>{if(confirm('Hapus '+n+'?')){staff.splice(i,1);save();render()}};
   s.append(b);$('staff').append(s);
  });
+  renderPatternDates();
  save();
 }
-$('show').onclick=render;$('month').onchange=render;$('year').onchange=render;
+$('show').onclick=render;
 $('heading').oninput=()=>$('outHeading').textContent=$('heading').value||'JADWAL KERJA';
 $('add').onclick=()=>{const n=$('newName').value.trim();if(!n)return;if(staff.some(x=>x.toLowerCase()===n.toLowerCase()))return alert('Nama sudah ada');staff.push(n);$('newName').value='';save();render()};
 $('apply').onclick=()=>{marks[key()]=[...new Set($('marks').value.split(',').map(x=>parseInt(x.trim())).filter(x=>x>=1&&x<=dim()))];save();render()};
@@ -402,8 +402,8 @@ $('applyPattern').onclick=()=>{
   
 $('print').onclick=()=>print();
 $('copy').onclick=()=>{const y=+$('year').value,m=+$('month').value,p=new Date(y,m-1,1),pk=`${p.getFullYear()}-${String(p.getMonth()+1).padStart(2,'0')}`;if(!data[pk])return alert('Jadwal bulan sebelumnya belum tersimpan');const d=dim();data[key()]={};staff.forEach(n=>data[key()][n]=Array.from({length:d},(_,i)=>data[pk][n]?.[i]||''));save();render();alert('Jadwal disalin. Periksa dan sesuaikan setiap tanggal.')};
-$('backup').onclick=()=>{const blob=new Blob([JSON.stringify({staff,data,marks},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='cadangan-jadwal-kerja.json';a.click();URL.revokeObjectURL(a.href)};
-$('restore').onchange=async e=>{try{const o=JSON.parse(await e.target.files[0].text());if(!o.staff||!o.data)throw 0;staff=o.staff;data=o.data;marks=o.marks||{};save();render();alert('Cadangan berhasil diimpor')}catch(x){alert('File cadangan tidak valid')}e.target.value=''};
+$('backup').onclick=()=>{const blob=new Blob([JSON.stringify({staff,data,marks,patternStarts},null,2))],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='cadangan-jadwal-kerja.json';a.click();URL.revokeObjectURL(a.href)};
+$('restore').onchange=async e=>{try{const o=JSON.parse(await e.target.files[0].text());if(!o.staff||!o.data)throw 0;staff=o.staff;data=o.data;marks=o.marks||{};patternStarts=o.patternStarts||{};save();render();alert('Cadangan berhasil diimpor')}catch(x){alert('File cadangan tidak valid')}e.target.value=''};
 render();
 let deferredPrompt;const banner=$('installBanner'),installBtn=$('installBtn');
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;banner.style.display='block'});
