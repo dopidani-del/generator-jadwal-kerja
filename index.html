@@ -279,7 +279,14 @@ let staff=['Lia','Nana','Rosi','Pian'],data={},marks={};
 try{staff=JSON.parse(localStorage.getItem('rosterStaff'))||staff;data=JSON.parse(localStorage.getItem('rosterData'))||{};marks=JSON.parse(localStorage.getItem('rosterMarks'))||{}}catch(e){}
 const key=()=>`${$('year').value}-${String(+$('month').value+1).padStart(2,'0')}`;
 const dim=()=>new Date(+$('year').value,+$('month').value+1,0).getDate();
-function save(){localStorage.setItem('rosterStaff',JSON.stringify(staff));localStorage.setItem('rosterData',JSON.stringify(data));localStorage.setItem('rosterMarks',JSON.stringify(marks))}
+
+function save(){
+ localStorage.setItem('rosterStaff',JSON.stringify(staff));
+ localStorage.setItem('rosterData',JSON.stringify(data));
+ localStorage.setItem('rosterMarks',JSON.stringify(marks));
+ localStorage.setItem('rosterPatternStarts',JSON.stringify(patternStarts));
+}
+
 function render(){
  const k=key(),d=dim(),y=+$('year').value,m=+$('month').value;
  data[k]??={};
