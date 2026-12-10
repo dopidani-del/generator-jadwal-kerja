@@ -402,7 +402,25 @@ $('applyPattern').onclick=()=>{
   
 $('print').onclick=()=>print();
 $('copy').onclick=()=>{const y=+$('year').value,m=+$('month').value,p=new Date(y,m-1,1),pk=`${p.getFullYear()}-${String(p.getMonth()+1).padStart(2,'0')}`;if(!data[pk])return alert('Jadwal bulan sebelumnya belum tersimpan');const d=dim();data[key()]={};staff.forEach(n=>data[key()][n]=Array.from({length:d},(_,i)=>data[pk][n]?.[i]||''));save();render();alert('Jadwal disalin. Periksa dan sesuaikan setiap tanggal.')};
-$('backup').onclick=()=>{const blob=new Blob([JSON.stringify({staff,data,marks,patternStarts},null,2))],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='cadangan-jadwal-kerja.json';a.click();URL.revokeObjectURL(a.href)};
+$('backup').onclick=()=>{
+ const backup={
+  staff:staff,
+  data:data,
+  marks:marks,
+  patternStarts:patternStarts
+ };
+
+ const blob=new Blob(
+  [JSON.stringify(backup,null,2)],
+  {type:'application/json'}
+ );
+
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);
+ a.download='cadangan-jadwal-kerja.json';
+ a.click();
+ URL.revokeObjectURL(a.href);
+};
 $('restore').onchange=async e=>{try{const o=JSON.parse(await e.target.files[0].text());if(!o.staff||!o.data)throw 0;staff=o.staff;data=o.data;marks=o.marks||{};patternStarts=o.patternStarts||{};save();render();alert('Cadangan berhasil diimpor')}catch(x){alert('File cadangan tidak valid')}e.target.value=''};
 render();
 let deferredPrompt;const banner=$('installBanner'),installBtn=$('installBtn');
