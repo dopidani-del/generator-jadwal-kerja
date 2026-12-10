@@ -358,47 +358,65 @@ $('heading').oninput=()=>$('outHeading').textContent=$('heading').value||'JADWAL
 $('add').onclick=()=>{const n=$('newName').value.trim();if(!n)return;if(staff.some(x=>x.toLowerCase()===n.toLowerCase()))return alert('Nama sudah ada');staff.push(n);$('newName').value='';save();render()};
 $('apply').onclick=()=>{marks[key()]=[...new Set($('marks').value.split(',').map(x=>parseInt(x.trim())).filter(x=>x>=1&&x<=dim()))];save();render()};
 
+
 $('applyPattern').onclick=()=>{
- const y=+$('year').value;
- const m=+$('month').value;
- const d=dim();
  const k=key();
+ const d=dim();
 
- const missing=staff.filter(n=>!patternStarts[n]);
+ const patterns={
+  Lia:['S','P','P','L','S'],
+  Nana:['P','L','S','P','S'],
+  Rosi:['S','S','Ps','P','L'],
+  Pian:['P','P','L','S','Ps']
+ };
 
- if(missing.length){
-  alert('Isi tanggal mulai siklus: '+missing.join(', '));
+ const cariPosisi=(nama)=>{
+  const manual=data[k]?.[nama]||[];
+  const awal=manual.slice(0,4);
+
+  if(awal.length!==4 || awal.some(x=>!x)){
+   return -1;
+  }
+
+  for(let fase=0;fase<5;fase++){
+   const cocok=awal.every((nilai,i)=>
+    nilai===patterns[nama][(fase+i)%5]
+   );
+
+   if(cocok) return fase;
+  }
+
+  return -1;
+ };
+
+ const faseLia=cariPosisi('Lia');
+ const faseRosi=cariPosisi('Rosi');
+
+ if(faseLia===-1 || faseRosi===-1){
+  alert(
+   'Jadwal 4 hari pertama Lia dan Rosi belum sesuai pola. Periksa kembali.'
+  );
   return;
  }
 
  if(!confirm(
-  'Terapkan pola otomatis? Jadwal bulan ini akan diganti.'
+  'Buat jadwal otomatis berdasarkan 4 hari pertama Lia dan Rosi?'
  )) return;
-
  data[k]??={};
-
- staff.forEach(n=>{
-  const start=new Date(patternStarts[n]+'T00:00:00');
-  const pattern=defaultPatterns[n]||['S','P','P','P'];
+ ['Lia','Nana','Rosi','Pian'].forEach(n=>{
+  const fase=n==='Lia'||n==='Nana'?faseLia:faseRosi;
 
   data[k][n]=Array.from({length:d},(_,i)=>{
-   const current=new Date(y,m,i+1);
-   current.setHours(0,0,0,0);
-
-   const diff=Math.floor(
-    (current-start)/86400000
-   );
-
-   if(diff<0) return '';
-
-   return pattern[diff%4];
+   return patterns[n][(fase+i)%5];
   });
  });
 
  save();
  render();
- alert('Pola otomatis berhasil diterapkan.');
+
+ alert('Jadwal otomatis berhasil dibuat!');
 };
+
   
 $('print').onclick=()=>print();
 $('copy').onclick=()=>{const y=+$('year').value,m=+$('month').value,p=new Date(y,m-1,1),pk=`${p.getFullYear()}-${String(p.getMonth()+1).padStart(2,'0')}`;if(!data[pk])return alert('Jadwal bulan sebelumnya belum tersimpan');const d=dim();data[key()]={};staff.forEach(n=>data[key()][n]=Array.from({length:d},(_,i)=>data[pk][n]?.[i]||''));save();render();alert('Jadwal disalin. Periksa dan sesuaikan setiap tanggal.')};
