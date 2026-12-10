@@ -287,6 +287,31 @@ function save(){
  localStorage.setItem('rosterPatternStarts',JSON.stringify(patternStarts));
 }
 
+function renderPatternDates(){
+ const root=$('patternDates');
+ root.innerHTML='';
+
+ staff.forEach(n=>{
+  const box=document.createElement('div');
+  box.className='pattern-person';
+
+  const label=document.createElement('label');
+  label.textContent=n+' - Tanggal Mulai Siklus';
+
+  const input=document.createElement('input');
+  input.type='date';
+  input.value=patternStarts[n]||'';
+
+  input.onchange=()=>{
+   patternStarts[n]=input.value;
+   save();
+  };
+
+  box.append(label,input);
+  root.append(box);
+ });
+}
+  
 function render(){
  const k=key(),d=dim(),y=+$('year').value,m=+$('month').value;
  data[k]??={};
